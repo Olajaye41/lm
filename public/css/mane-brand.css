@@ -1,0 +1,121 @@
+/**
+ * Mane LMS Brand Identity
+ * Overrides Bootstrap's default primary to match the Mane navy/orange palette.
+ * Also defines brand-specific components used across all views.
+ */
+
+/* ── Bootstrap primary → Mane navy ───────────────────────────── */
+:root {
+    --bs-primary: #0f4c81;
+    --bs-primary-rgb: 15, 76, 129;
+    --bs-link-color: #0f4c81;
+    --bs-link-hover-color: #0b3860;
+    --mane-orange: #e06d20;
+    --mane-orange-soft: #fff4e6;
+}
+.btn-primary { background-color: #0f4c81 !important; border-color: #0f4c81 !important; }
+.btn-primary:hover, .btn-primary:focus-visible { background-color: #0b3860 !important; border-color: #0b3860 !important; }
+.btn-check:checked + .btn-primary { background-color: #0b3860 !important; border-color: #0b3860 !important; }
+.text-primary { color: #0f4c81 !important; }
+.bg-primary { background-color: #0f4c81 !important; }
+.border-primary { border-color: #0f4c81 !important; }
+a { color: #0f4c81; }
+a:hover { color: #0b3860; }
+
+/* ── Brand logo mark ──────────────────────────────────────────── */
+.mane-brand-logo {
+    width: 28px;
+    height: 28px;
+    background: linear-gradient(135deg, #0f4c81, #1565c0);
+    color: #ffffff;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    box-shadow: 0 2px 6px rgba(15, 76, 129, 0.35);
+    flex-shrink: 0;
+}
+
+/* ── Admin panel utilities ────────────────────────────────────── */
+.bg-primary-soft  { background-color: #e7f1ff !important; }
+.bg-info-soft     { background-color: #e0f7fa !important; }
+.bg-purple-soft   { background-color: #f3e8ff !important; }
+.bg-success-soft  { background-color: #d1fae5 !important; }
+
+.stat-icon-wrapper {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    color: #0f4c81;
+}
+.stat-icon-wrapper.bg-info-soft     { color: #0891b2; }
+.stat-icon-wrapper.bg-purple-soft   { color: #7c3aed; }
+.stat-icon-wrapper.bg-success-soft  { color: #059669; }
+
+.admin-card {
+    background: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.admin-nav-pills .nav-link {
+    font-size: 0.875rem;
+    border-radius: 6px;
+    color: #495057;
+    font-weight: 500;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+}
+.admin-nav-pills .nav-link:hover {
+    background-color: #f8f9fa;
+    color: #0f4c81;
+}
+.admin-nav-pills .nav-link.active {
+    background-color: #0f4c81;
+    color: #ffffff;
+    border-color: #0f4c81;
+}
+
+.table-nexus th {
+    font-size: 0.775rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #6c757d;
+    letter-spacing: 0.05em;
+    border-bottom-width: 2px;
+}
+
+.badge-nexus-format {
+    display: inline-block;
+    background-color: #e7f1ff;
+    color: #0f4c81;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* ── Skeleton loading shimmer ─────────────────────────────────── */
+@keyframes skeleton-shimmer {
+    0%   { background-position: -400px 0; }
+    100% { background-position: 400px 0; }
+}
+.skeleton-row td {
+    padding: 0.75rem 1rem;
+}
+.skeleton-cell {
+    height: 14px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+    background-size: 400px 100%;
+    animation: skeleton-shimmer 1.4s infinite linear;
+}

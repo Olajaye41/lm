@@ -1,0 +1,1063 @@
+/**
+ * Moodle Boost Theme Standalone Stylesheet
+ * Faithfully mirrors Moodle 4.x / 5.x Boost theme, typography, course index drawer, and activity styling.
+ */
+
+:root {
+    --moodle-primary: #0f4c81;
+    --moodle-primary-dark: #0b3860;
+    --moodle-secondary: #6c757d;
+    --moodle-success: #198754;
+    --moodle-danger: #dc3545;
+    --moodle-warning: #ffc107;
+    --moodle-info: #0dcaf0;
+    --moodle-light: #f8f9fa;
+    --moodle-dark: #212529;
+    --moodle-body-bg: #f2f4f7;
+    --moodle-drawer-width: 320px;
+    --moodle-navbar-height: 60px;
+    --moodle-border-color: #dee2e6;
+    --moodle-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+    background-color: var(--moodle-body-bg);
+    color: var(--moodle-dark);
+    font-family: var(--moodle-font-sans);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* ========================================================
+   1. PRIMARY TOP NAVBAR
+   ======================================================== */
+.navbar-boost {
+    height: var(--moodle-navbar-height);
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--moodle-border-color);
+    position: sticky;
+    top: 0;
+    z-index: 1040;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.25rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.navbar-boost-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.drawer-toggle-btn {
+    background: none;
+    border: 1px solid transparent;
+    padding: 0.4rem 0.6rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.15rem;
+    color: #495057;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.drawer-toggle-btn:hover {
+    background-color: #e9ecef;
+    color: var(--moodle-primary);
+}
+
+.site-name-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: var(--moodle-primary);
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+}
+
+.moodle-logo-icon {
+    width: 28px;
+    height: 28px;
+    background: #e06d20;
+    color: #ffffff;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+.primary-nav-links {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0 0 0 1rem;
+    padding: 0;
+}
+
+.primary-nav-item a {
+    text-decoration: none;
+    color: #495057;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.45rem 0.85rem;
+    border-radius: 6px;
+    transition: background 0.15s ease;
+}
+
+.primary-nav-item a:hover,
+.primary-nav-item.active a {
+    color: var(--moodle-primary);
+    background-color: #e7f1ff;
+    font-weight: 600;
+}
+
+.navbar-boost-right {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.course-switcher-select,
+.user-persona-select {
+    font-size: 0.825rem;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #495057;
+    font-weight: 500;
+}
+
+.user-avatar-badge {
+    width: 34px;
+    height: 34px;
+    background-color: var(--moodle-primary);
+    color: #ffffff;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* ========================================================
+   2. SECONDARY NAVIGATION (TABS + EDIT MODE)
+   ======================================================== */
+.secondary-navigation-bar {
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--moodle-border-color);
+    padding: 0 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 48px;
+}
+
+.secondary-nav-tabs {
+    display: flex;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+.secondary-tab {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.secondary-tab a {
+    text-decoration: none;
+    color: #6c757d;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0 0.75rem;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.secondary-tab.active a {
+    color: var(--moodle-primary);
+    border-bottom-color: var(--moodle-primary);
+    font-weight: 600;
+}
+
+.secondary-tab a:hover {
+    color: var(--moodle-primary);
+}
+
+.edit-mode-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #495057;
+}
+
+/* Moodle Edit Mode Switch */
+.form-check-input.edit-switch {
+    width: 2.25em;
+    height: 1.25em;
+    cursor: pointer;
+}
+
+/* ========================================================
+   3. LAYOUT CONTAINER (DRAWER + MAIN)
+   ======================================================== */
+#page-wrapper {
+    display: flex;
+    min-height: calc(100vh - var(--moodle-navbar-height) - 48px);
+    position: relative;
+}
+
+/* COURSE INDEX DRAWER (LEFT) */
+.drawer-course-index {
+    width: var(--moodle-drawer-width);
+    background-color: #ffffff;
+    border-right: 1px solid var(--moodle-border-color);
+    position: fixed;
+    top: calc(var(--moodle-navbar-height) + 48px);
+    bottom: 0;
+    left: 0;
+    z-index: 1020;
+    overflow-y: auto;
+    transition: transform 0.25s ease-in-out;
+    padding: 1rem 0;
+}
+
+.drawer-course-index.closed {
+    transform: translateX(-100%);
+}
+
+.courseindex-header {
+    padding: 0 1.25rem 0.75rem 1.25rem;
+    border-bottom: 1px solid #f1f3f5;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #adb5bd;
+    letter-spacing: 0.05em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.courseindex-list {
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem 0;
+}
+
+.courseindex-section-title {
+    padding: 0.5rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #212529;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+}
+
+.courseindex-section-title:hover {
+    background-color: #f8f9fa;
+    color: var(--moodle-primary);
+}
+
+.courseindex-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.35rem 1.25rem 0.35rem 2.25rem;
+    font-size: 0.825rem;
+    color: #495057;
+    text-decoration: none;
+    transition: background 0.15s ease;
+}
+
+.courseindex-item:hover {
+    background-color: #f1f3f5;
+    color: var(--moodle-primary);
+}
+
+.courseindex-item.is-subsection {
+    padding-left: 3rem;
+}
+
+.courseindex-item.is-subsection-nested {
+    padding-left: 3.75rem;
+}
+
+.courseindex-bullet {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid #ced4da;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.courseindex-bullet.complete {
+    background-color: var(--moodle-success);
+    border-color: var(--moodle-success);
+}
+
+/* MAIN CONTENT REGION */
+#page-content-wrapper {
+    flex-grow: 1;
+    margin-left: var(--moodle-drawer-width);
+    transition: margin-left 0.25s ease-in-out;
+    padding: 1.5rem 2rem 3rem 2rem;
+    max-width: 100%;
+}
+
+#page-content-wrapper.drawer-closed {
+    margin-left: 0;
+}
+
+/* ========================================================
+   4. COURSE HEADER & PROGRESS
+   ======================================================== */
+.course-header-card {
+    background-color: #ffffff;
+    border: 1px solid var(--moodle-border-color);
+    border-radius: 10px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+}
+
+.course-breadcrumb {
+    font-size: 0.8rem;
+    color: #6c757d;
+    margin-bottom: 0.5rem;
+}
+
+.course-breadcrumb a {
+    color: var(--moodle-primary);
+    text-decoration: none;
+}
+
+.course-title-h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+    line-height: 1.25;
+}
+
+.course-format-tag {
+    display: inline-block;
+    background-color: #e7f1ff;
+    color: var(--moodle-primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+}
+
+.course-completion-progress-bar {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #f1f3f5;
+}
+
+/* ========================================================
+   5. SIMULATION & PREREQUISITE BAR (TOP ALERT)
+   ======================================================== */
+.moodle-alert-sim {
+    background-color: #fff9db;
+    border: 1px solid #ffe066;
+    border-radius: 8px;
+    padding: 0.75rem 1.25rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+}
+
+/* ========================================================
+   6. MOODLE SECTIONS & SUBSECTIONS
+   ======================================================== */
+.course-section-container {
+    background-color: #ffffff;
+    border: 1px solid var(--moodle-border-color);
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    padding: 1.5rem;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+}
+
+.course-section-container.is-subsection {
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #e06d20;
+    margin-left: 1.5rem;
+    margin-top: 1rem;
+    padding: 1.25rem;
+}
+
+.course-section-container.is-subsection-depth-2 {
+    background-color: #faf5ff;
+    border: 1px dashed #d8b4fe;
+    border-left: 4px solid #9333ea;
+    margin-left: 3rem;
+}
+
+.section-name-heading {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #212529;
+    margin-bottom: 0.35rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.subsection-label-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #e06d20;
+    background-color: #fff4e6;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+}
+
+.section-summary-text {
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin-bottom: 1.25rem;
+}
+
+/* ========================================================
+   7. MOODLE RESTRICTIONS (AVAILABILITY INFO)
+   ======================================================== */
+.moodle-availability-info {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    color: #495057;
+}
+
+.moodle-availability-info .badge-restricted {
+    background-color: #dc3545;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.75rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    margin-right: 0.5rem;
+}
+
+.moodle-availability-info ul {
+    margin: 0.35rem 0 0 1.25rem;
+    padding: 0;
+}
+
+/* ========================================================
+   8. MOODLE ACTIVITY ITEMS (EXACT BOOST CARDS)
+   ======================================================== */
+.activity-card-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    background-color: #ffffff;
+    border: 1px solid var(--moodle-border-color);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.75rem;
+    transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.activity-card-item:hover {
+    border-color: #adb5bd;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.activity-card-item.is-restricted {
+    background-color: #fffdf5;
+    border-color: #ffe066;
+}
+
+/* Moodle 4/5 Activity Squircle Icons */
+.activityiconcontainer {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    color: #ffffff;
+}
+
+.activityiconcontainer.modicon_resource,
+.activityiconcontainer.modicon_page { background-color: #0275d8; }
+.activityiconcontainer.modicon_quiz,
+.activityiconcontainer.modicon_assign { background-color: #e83e8c; }
+.activityiconcontainer.modicon_scorm { background-color: #fd7e14; }
+.activityiconcontainer.modicon_h5pactivity { background-color: #0d6efd; }
+.activityiconcontainer.modicon_lti { background-color: #6f42c1; }
+.activityiconcontainer.modicon_imscp { background-color: #20c997; }
+
+.activity-main-info {
+    flex-grow: 1;
+}
+
+.activityname-link {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #212529;
+    text-decoration: none;
+}
+
+.activityname-link:hover {
+    color: var(--moodle-primary);
+    text-decoration: underline;
+}
+
+.activity-intro-desc {
+    font-size: 0.85rem;
+    color: #6c757d;
+    margin-top: 0.25rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Moodle Completion Badges / Pills */
+.activity-completion-col {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.35rem;
+}
+
+.btn-completion-pill {
+    font-size: 0.785rem;
+    font-weight: 600;
+    padding: 0.3rem 0.85rem;
+    border-radius: 50rem;
+    border: 1px solid #ced4da;
+    background-color: #ffffff;
+    color: #495057;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.btn-completion-pill.is-done {
+    background-color: #d1e7dd;
+    border-color: #a3cfbb;
+    color: #0f5132;
+}
+
+.completion-criteria-text {
+    font-size: 0.725rem;
+    color: #6c757d;
+    text-align: right;
+}
+
+.completion-criteria-text .text-success {
+    font-weight: 600;
+}
+
+/* ========================================================
+   9. TYPE SCALE TOKENS
+   ======================================================== */
+:root {
+    --text-xs:   0.75rem;
+    --text-sm:   0.875rem;
+    --text-base: 1rem;
+    --text-lg:   1.125rem;
+    --text-xl:   1.25rem;
+    --text-2xl:  1.5rem;
+    --text-3xl:  1.875rem;
+}
+
+/* ========================================================
+   10. GLOBAL FOCUS-VISIBLE (KEYBOARD ACCESSIBILITY)
+   ======================================================== */
+:focus-visible {
+    outline: 2px solid var(--moodle-primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* ========================================================
+   11. MOBILE DRAWER OVERLAY
+   ======================================================== */
+.drawer-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 1015;
+    cursor: pointer;
+}
+.drawer-overlay.active { display: block; }
+@media (min-width: 768px) {
+    .drawer-overlay { display: none !important; }
+}
+
+/* ========================================================
+   12. ACTIVITY PAGE VIEW (activity_view.php)
+   ======================================================== */
+.activity-page-header {
+    background: #ffffff;
+    border: 1px solid var(--moodle-border-color);
+    border-radius: 10px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+}
+.activity-page-header .breadcrumb {
+    font-size: var(--text-sm);
+    margin-bottom: 0.75rem;
+}
+.activity-page-header .breadcrumb a {
+    color: var(--moodle-primary);
+    text-decoration: none;
+}
+.activity-type-badge {
+    display: inline-block;
+    background-color: #e7f1ff;
+    color: var(--moodle-primary);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.5rem;
+}
+.activity-description {
+    color: var(--moodle-secondary);
+    font-size: var(--text-sm);
+    margin-top: 0.4rem;
+}
+.activity-content-box {
+    background: #ffffff;
+    border: 1px solid var(--moodle-border-color);
+    border-radius: 10px;
+    padding: 1.75rem 2rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    margin-bottom: 1.5rem;
+}
+.scorm-notice-box,
+.lti-notice-box,
+.imscp-notice-box {
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+}
+.scorm-notice-box h3,
+.lti-notice-box h3,
+.imscp-notice-box h3 {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+.generic-content-view {
+    min-height: 100px;
+}
+.embedded-h5p-container {
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.h5p-embed-frame {
+    width: 100%;
+    height: 520px;
+    border: none;
+    display: block;
+}
+
+/* Activity completion panel */
+.activity-completion-panel {
+    background: #ffffff;
+    border: 1px solid var(--moodle-border-color);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+}
+.completion-panel-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+.completion-panel-inner.is-complete {
+    background: #f0fdf4;
+    border-radius: 8px;
+    padding: 0.5rem 0.75rem;
+    margin: -0.25rem;
+}
+.completion-status-label {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+.activity-completion-panel .completion-criteria-list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    font-size: var(--text-xs);
+    color: #6c757d;
+}
+.activity-completion-panel .criterion {
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    background: #f1f5f9;
+    border: 1px solid #dee2e6;
+}
+.activity-completion-panel .criterion.met {
+    background: #dcfce7;
+    color: #166534;
+    border-color: #86efac;
+    font-weight: 600;
+}
+
+/* ========================================================
+   13. SCORM PLAYER (scorm_player.php)
+   ======================================================== */
+.player-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 0;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--moodle-border-color);
+    flex-wrap: wrap;
+}
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+}
+.topbar-left h2 {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.topbar-right { flex-shrink: 0; }
+
+.scorm-stage-full {
+    background: #ffffff;
+    border: 1px solid var(--moodle-border-color);
+    border-radius: 10px;
+    padding: 1.75rem 2rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+}
+.sco-interactive-module { width: 100%; }
+.sco-header {
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #f1f3f5;
+}
+.sco-header h3 {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+.sco-body { width: 100%; }
+.sco-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+.sco-exercise-card {
+    background: #f8fafc;
+    border: 1px solid var(--moodle-border-color);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+}
+.sco-exercise-card h4 {
+    font-size: var(--text-base);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin: 0.75rem 0;
+}
+.radio-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-size: var(--text-sm);
+    padding: 0.4rem 0.5rem;
+    border-radius: 6px;
+    transition: background 0.1s;
+}
+.radio-label:hover { background: #f1f3f5; }
+
+/* ========================================================
+   14. CONTENT BANK (contentbank.php)
+   ======================================================== */
+.contentbank-header {
+    background: #ffffff;
+    border: 1px solid var(--moodle-border-color);
+    border-radius: 10px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+}
+.contentbank-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+.contentbank-title-row h1 {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+.contentbank-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
+}
+.contentbank-card {
+    background: #ffffff;
+    border: 1px solid var(--moodle-border-color);
+    border-radius: 10px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.contentbank-card:hover {
+    border-color: #adb5bd;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+}
+.card-top {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+.content-icon { font-size: 1.75rem; flex-shrink: 0; }
+.plugin-pill {
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-size: var(--text-xs);
+    font-weight: 700;
+}
+.version-tag {
+    color: #6c757d;
+    font-size: var(--text-xs);
+    margin-left: auto;
+}
+.card-title { font-size: var(--text-lg); font-weight: 700; margin-bottom: 0.4rem; }
+.card-desc { color: #6c757d; font-size: var(--text-sm); margin-bottom: 0.75rem; flex-grow: 1; }
+.card-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--text-xs);
+    color: #6c757d;
+    margin-bottom: 0.75rem;
+}
+.status-online { color: #059669; font-weight: 600; }
+.card-actions { margin-top: auto; }
+.btn-block { width: 100%; }
+
+/* ========================================================
+   15. COMPLETION BULLET — CHECKMARK ICON OVERRIDE
+   ======================================================== */
+.courseindex-bullet {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid #ced4da;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0;
+    flex-shrink: 0;
+    color: #ced4da;
+}
+.courseindex-bullet::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: transparent;
+}
+.courseindex-bullet.complete {
+    background-color: var(--moodle-success);
+    border-color: var(--moodle-success);
+    color: #ffffff;
+    font-size: 0.6rem;
+    font-weight: 900;
+}
+.courseindex-bullet.complete::after { display: none; }
+/* Use a checkmark character for completed state */
+.courseindex-bullet.complete {
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 0.6rem;
+    content: "\f00c";
+}
+
+/* ========================================================
+   16. DARK MODE
+   ======================================================== */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #0f1117;
+        color: #e2e8f0;
+    }
+
+    /* Surfaces */
+    .navbar-boost,
+    .secondary-navigation-bar,
+    footer.footer { background-color: #1a1d27; border-color: #2d3344; }
+
+    .drawer-course-index { background-color: #1a1d27; border-right-color: #2d3344; }
+    .courseindex-header { border-bottom-color: #2d3344; }
+    .courseindex-section-title { color: #e2e8f0; }
+    .courseindex-item { color: #94a3b8; }
+    .courseindex-item:hover { background-color: #252836; color: #93c5fd; }
+
+    .course-header-card,
+    .course-section-container,
+    .activity-card-item,
+    .activity-page-header,
+    .activity-content-box,
+    .activity-completion-panel,
+    .scorm-stage-full,
+    .contentbank-card,
+    .contentbank-header,
+    .admin-card { background-color: #1a1d27; border-color: #2d3344; }
+
+    .course-section-container.is-subsection { background-color: #1a1d27; }
+    .course-section-container.is-subsection-depth-2 { background-color: #1e1a2e; }
+    .section-name-heading { color: #f1f5f9; }
+    .section-summary-text { color: #94a3b8; }
+
+    .activity-card-item { background-color: #1a1d27; }
+    .activityname-link { color: #f1f5f9; }
+    .activityname-link:hover { color: #93c5fd; }
+    .activity-intro-desc { color: #94a3b8; }
+    .activity-card-item.is-restricted { background-color: #1f1800; border-color: #92400e; }
+
+    /* Completion */
+    .btn-completion-pill { background-color: #252836; border-color: #4b5563; color: #e2e8f0; }
+    .btn-completion-pill.is-done { background-color: #052e16; border-color: #166534; color: #86efac; }
+
+    /* Bootstrap overrides */
+    .card { background-color: #1a1d27; border-color: #2d3344; }
+    .card-header, .card-footer { background-color: #1a1d27; border-color: #2d3344; }
+    .modal-content { background-color: #1a1d27; border-color: #2d3344; color: #e2e8f0; }
+    .modal-header, .modal-footer { border-color: #2d3344; }
+    .table { color: #e2e8f0; --bs-table-striped-bg: rgba(255,255,255,0.03); }
+    .table > :not(caption) > * > * { border-bottom-color: #2d3344; }
+    .form-control, .form-select {
+        background-color: #252836;
+        border-color: #3d4456;
+        color: #e2e8f0;
+    }
+    .form-control:focus, .form-select:focus {
+        background-color: #252836;
+        border-color: #93c5fd;
+        color: #e2e8f0;
+        box-shadow: 0 0 0 0.2rem rgba(147,197,253,0.2);
+    }
+    .form-control::placeholder { color: #64748b; }
+    .input-group-text { background-color: #252836; border-color: #3d4456; color: #94a3b8; }
+    .btn-outline-secondary { color: #94a3b8; border-color: #4b5563; }
+    .btn-outline-secondary:hover { background-color: #252836; color: #e2e8f0; border-color: #94a3b8; }
+    .btn-light { background-color: #252836; border-color: #3d4456; color: #e2e8f0; }
+    .btn-close { filter: invert(1); }
+    .badge.bg-light { background-color: #252836 !important; color: #94a3b8 !important; }
+    .alert-info { background-color: #172554; border-color: #1e40af; color: #93c5fd; }
+    .alert-success { background-color: #052e16; border-color: #166534; color: #86efac; }
+    .alert-warning { background-color: #2d1a00; border-color: #92400e; color: #fcd34d; }
+    .alert-danger { background-color: #2d0a12; border-color: #9f1239; color: #fda4af; }
+    .alert-light { background-color: #252836; border-color: #3d4456; color: #e2e8f0; }
+    .bg-light { background-color: #252836 !important; }
+    .border { border-color: #2d3344 !important; }
+    .progress { background-color: #252836; }
+    .list-group-item { background-color: #1a1d27; border-color: #2d3344; color: #e2e8f0; }
+    .text-muted { color: #94a3b8 !important; }
+    .text-dark { color: #e2e8f0 !important; }
+    .toast { background-color: #1a1d27; border-color: #2d3344; color: #e2e8f0; }
+
+    /* Nav */
+    .primary-nav-item a { color: #94a3b8; }
+    .primary-nav-item a:hover, .primary-nav-item.active a { color: #93c5fd; background-color: #1e3a5f; }
+    .secondary-tab a { color: #94a3b8; }
+    .secondary-tab.active a { color: #93c5fd; border-bottom-color: #93c5fd; }
+
+    /* Availability badge */
+    .moodle-availability-info { background-color: #1e2433; border-color: #2d3344; color: #94a3b8; }
+    .moodle-alert-sim { background-color: #2d2500; border-color: #92400e; color: #fcd34d; }
+
+    /* Admin */
+    .admin-card { background-color: #1a1d27; border-color: #2d3344; }
+    .admin-nav-pills .nav-link { color: #94a3b8; }
+    .admin-nav-pills .nav-link:hover { background-color: #252836; color: #93c5fd; }
+    .admin-nav-pills .nav-link.active { background-color: #0f4c81; color: #ffffff; }
+    .table-hover > tbody > tr:hover > * { background-color: rgba(255,255,255,0.03); }
+
+    /* SCORM */
+    .scorm-stage-full { background-color: #1a1d27; }
+    .sco-exercise-card { background-color: #252836; border-color: #2d3344; }
+    .sco-header { border-bottom-color: #2d3344; }
+    .radio-label:hover { background: #252836; }
+
+    /* Content bank */
+    .contentbank-card { background-color: #1a1d27; }
+    .contentbank-header { background-color: #1a1d27; }
+    .plugin-pill { background: #172554; color: #93c5fd; }
+
+    /* Footer */
+    footer.footer { color: #94a3b8; }
+}

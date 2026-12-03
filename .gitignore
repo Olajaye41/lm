@@ -1,0 +1,6 @@
+.env
+storage/*.sqlite
+storage/lti_keys.json
+storage/logs/*.log
+vendor/
+.DS_Store

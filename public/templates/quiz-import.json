@@ -1,0 +1,4 @@
+[
+  {"q": "Which number is even?", "opts": ["3", "4", "5", "7"], "a": 1},
+  {"q": "Is water a liquid at room temperature?", "opts": ["Yes", "No"], "a": 0}
+]
