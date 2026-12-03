@@ -7,28 +7,25 @@ $nonce = \App\Middleware\SecurityHeadersMiddleware::getNonce();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#063321">
     <title>Sign In | Mane LMS</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+    <link rel="shortcut icon" href="/favicon.ico">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="/css/mane-brand.css">
     <style>
-        body { background: #f0f2f5; }
+        body { background: #f4f8f5; }
         .login-card { max-width: 420px; width: 100%; }
-        .login-logo {
-            width: 52px; height: 52px;
-            background: linear-gradient(135deg, #0f4c81, #1565c0);
-            border-radius: 14px;
-            display: inline-flex; align-items: center; justify-content: center;
-            font-size: 1.5rem; color: #fff;
-            box-shadow: 0 4px 12px rgba(15,76,129,0.3);
-        }
     </style>
 </head>
 <body class="d-flex align-items-center justify-content-center min-vh-100">
     <div class="login-card px-3">
         <!-- Logo & title -->
         <div class="text-center mb-4">
-            <div class="login-logo mb-3"><i class="fa-solid fa-graduation-cap"></i></div>
+            <img src="/assets/unstoppable-mane-logo.png" alt="Unstoppable Mane" class="mane-login-logo mb-3">
             <h1 class="h4 fw-bold text-dark mb-1">Sign in to Mane LMS</h1>
             <p class="text-muted small mb-0">Enter your credentials to access your account</p>
         </div>

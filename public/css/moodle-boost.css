@@ -4,19 +4,21 @@
  */
 
 :root {
-    --moodle-primary: #0f4c81;
-    --moodle-primary-dark: #0b3860;
-    --moodle-secondary: #6c757d;
+    --moodle-primary: #063321;
+    --moodle-primary-dark: #031f14;
+    --moodle-accent: #c09a50;
+    --moodle-accent-dark: #9f7a37;
+    --moodle-secondary: #315c46;
     --moodle-success: #198754;
     --moodle-danger: #dc3545;
-    --moodle-warning: #ffc107;
+    --moodle-warning: #c09a50;
     --moodle-info: #0dcaf0;
-    --moodle-light: #f8f9fa;
-    --moodle-dark: #212529;
-    --moodle-body-bg: #f2f4f7;
+    --moodle-light: #f4f8f5;
+    --moodle-dark: #031f14;
+    --moodle-body-bg: #f4f8f5;
     --moodle-drawer-width: 320px;
     --moodle-navbar-height: 60px;
-    --moodle-border-color: #dee2e6;
+    --moodle-border-color: #d4e2da;
     --moodle-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -85,8 +87,8 @@ body {
 .moodle-logo-icon {
     width: 28px;
     height: 28px;
-    background: #e06d20;
-    color: #ffffff;
+    background: #c09a50;
+    color: #031f14;
     border-radius: 6px;
     display: inline-flex;
     align-items: center;
@@ -117,7 +119,7 @@ body {
 .primary-nav-item a:hover,
 .primary-nav-item.active a {
     color: var(--moodle-primary);
-    background-color: #e7f1ff;
+    background-color: #e8f0ec;
     font-weight: 600;
 }
 
@@ -366,7 +368,7 @@ body {
 
 .course-format-tag {
     display: inline-block;
-    background-color: #e7f1ff;
+    background-color: #e8f0ec;
     color: var(--moodle-primary);
     font-size: 0.75rem;
     font-weight: 700;
@@ -412,9 +414,9 @@ body {
 }
 
 .course-section-container.is-subsection {
-    background-color: #f8fafc;
-    border: 1px solid #cbd5e1;
-    border-left: 4px solid #e06d20;
+    background-color: #f4f8f5;
+    border: 1px solid #d4e2da;
+    border-left: 4px solid #c09a50;
     margin-left: 1.5rem;
     margin-top: 1rem;
     padding: 1.25rem;
@@ -430,7 +432,7 @@ body {
 .section-name-heading {
     font-size: 1.25rem;
     font-weight: 700;
-    color: #212529;
+    color: #031f14;
     margin-bottom: 0.35rem;
     display: flex;
     align-items: center;
@@ -441,8 +443,8 @@ body {
     font-size: 0.7rem;
     font-weight: 700;
     text-transform: uppercase;
-    color: #e06d20;
-    background-color: #fff4e6;
+    color: #9f7a37;
+    background-color: #f8f2e4;
     padding: 0.15rem 0.5rem;
     border-radius: 4px;
     letter-spacing: 0.04em;
@@ -648,7 +650,7 @@ body {
 }
 .activity-type-badge {
     display: inline-block;
-    background-color: #e7f1ff;
+    background-color: #e8f0ec;
     color: var(--moodle-primary);
     font-size: var(--text-xs);
     font-weight: 700;
@@ -1032,9 +1034,9 @@ body {
 
     /* Nav */
     .primary-nav-item a { color: #94a3b8; }
-    .primary-nav-item a:hover, .primary-nav-item.active a { color: #93c5fd; background-color: #1e3a5f; }
+    .primary-nav-item a:hover, .primary-nav-item.active a { color: #c09a50; background-color: #0b3b27; }
     .secondary-tab a { color: #94a3b8; }
-    .secondary-tab.active a { color: #93c5fd; border-bottom-color: #93c5fd; }
+    .secondary-tab.active a { color: #c09a50; border-bottom-color: #c09a50; }
 
     /* Availability badge */
     .moodle-availability-info { background-color: #1e2433; border-color: #2d3344; color: #94a3b8; }
@@ -1043,8 +1045,8 @@ body {
     /* Admin */
     .admin-card { background-color: #1a1d27; border-color: #2d3344; }
     .admin-nav-pills .nav-link { color: #94a3b8; }
-    .admin-nav-pills .nav-link:hover { background-color: #252836; color: #93c5fd; }
-    .admin-nav-pills .nav-link.active { background-color: #0f4c81; color: #ffffff; }
+    .admin-nav-pills .nav-link:hover { background-color: #252836; color: #c09a50; }
+    .admin-nav-pills .nav-link.active { background-color: #063321; color: #ffffff; }
     .table-hover > tbody > tr:hover > * { background-color: rgba(255,255,255,0.03); }
 
     /* SCORM */

@@ -52,12 +52,24 @@ $renderPublicSections = function (array $sections, string $token) use (&$renderP
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#063321">
     <title><?= htmlspecialchars($currentCourse->fullname) ?> | Mane LMS</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+    <link rel="shortcut icon" href="/favicon.ico">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="/css/moodle-boost.css">
+    <link rel="stylesheet" href="/css/mane-brand.css">
 </head>
-<body class="bg-light">
+<body>
     <main class="container py-4 py-md-5" style="max-width: 960px">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+            <span class="mane-public-brand">
+                <img src="/assets/unstoppable-mane-logo.png" alt="Unstoppable Mane" class="mane-brand-logo">
+                <span>Mane LMS</span>
+            </span>
+        </div>
         <div class="alert alert-info">Guest access — progress is not saved.</div>
         <header class="mb-4">
             <p class="text-uppercase text-muted small mb-1"><?= htmlspecialchars($currentCourse->shortname) ?></p>

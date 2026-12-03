@@ -7,8 +7,9 @@
     <meta name="csrf-token" content="<?= !empty($guestMode) ? '' : \App\Auth::getCsrfToken() ?>">
     <title><?= htmlspecialchars($playerPayload['title']) ?> - H5P Player</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/mane-brand.css">
     <style>
-        body { margin: 0; background: #f0f2f5; font-family: system-ui, -apple-system, sans-serif; }
+        body { margin: 0; background: #f4f8f5; font-family: system-ui, -apple-system, sans-serif; }
 
         .h5p-player-container {
             max-width: 900px;
@@ -17,14 +18,14 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            box-shadow: 0 0 0 1px rgba(0,0,0,0.08);
+            box-shadow: 0 0 0 1px rgba(3, 31, 20, 0.08);
         }
         .h5p-top-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 0.75rem 1.25rem;
-            background: #0f4c81;
+            background: #063321;
             color: #ffffff;
             gap: 1rem;
             flex-wrap: wrap;
@@ -32,7 +33,8 @@
         .h5p-logo-badge { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; }
         .h5p-badge-icon { font-size: 1.1rem; }
         .h5p-lib-tag {
-            background: rgba(255,255,255,0.2);
+            background: rgba(192, 154, 80, 0.25);
+            color: #f4f8f5;
             padding: 0.15rem 0.5rem;
             border-radius: 4px;
             font-size: 0.75rem;
@@ -49,11 +51,11 @@
             justify-content: space-between;
             align-items: center;
             padding: 0.5rem 1.25rem;
-            background: #f8f9fa;
-            border-top: 1px solid #dee2e6;
+            background: #f4f8f5;
+            border-top: 1px solid #d4e2da;
             font-size: 0.8rem;
         }
-        .xapi-indicator { color: #0f4c81; font-weight: 600; }
+        .xapi-indicator { color: #063321; font-weight: 600; }
         .xapi-indicator.sending { color: #f59e0b; }
         .xapi-indicator.success { color: #059669; }
         .xapi-indicator.danger  { color: #dc2626; }
@@ -85,8 +87,8 @@
         .scenario-header { background: #f8f9fa; padding: 1rem 1.25rem; border-bottom: 1px solid #dee2e6; }
         .scenario-badge {
             display: inline-block;
-            background: #e7f1ff;
-            color: #0f4c81;
+            background: #e8f0ec;
+            color: #063321;
             font-size: 0.7rem;
             font-weight: 700;
             padding: 0.2rem 0.5rem;

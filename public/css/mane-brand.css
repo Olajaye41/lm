@@ -1,44 +1,74 @@
 /**
  * Mane LMS Brand Identity
- * Overrides Bootstrap's default primary to match the Mane navy/orange palette.
+ * Overrides Bootstrap's default primary to match the Unstoppable Mane green/gold palette.
  * Also defines brand-specific components used across all views.
  */
 
-/* ── Bootstrap primary → Mane navy ───────────────────────────── */
+/* ── Bootstrap primary → Mane green & gold ───────────────────── */
 :root {
-    --bs-primary: #0f4c81;
-    --bs-primary-rgb: 15, 76, 129;
-    --bs-link-color: #0f4c81;
-    --bs-link-hover-color: #0b3860;
-    --mane-orange: #e06d20;
-    --mane-orange-soft: #fff4e6;
+    --mane-green-950: #031f14;
+    --mane-green-900: #063321;
+    --mane-green-800: #174936;
+    --mane-green-700: #315c46;
+    --mane-green-200: #d4e2da;
+    --mane-green-100: #e8f0ec;
+    --mane-green-50: #f4f8f5;
+    --mane-gold-500: #c09a50;
+    --mane-gold-600: #9f7a37;
+    --bs-primary: #063321;
+    --bs-primary-rgb: 6, 51, 33;
+    --bs-link-color: #063321;
+    --bs-link-hover-color: #031f14;
 }
-.btn-primary { background-color: #0f4c81 !important; border-color: #0f4c81 !important; }
-.btn-primary:hover, .btn-primary:focus-visible { background-color: #0b3860 !important; border-color: #0b3860 !important; }
-.btn-check:checked + .btn-primary { background-color: #0b3860 !important; border-color: #0b3860 !important; }
-.text-primary { color: #0f4c81 !important; }
-.bg-primary { background-color: #0f4c81 !important; }
-.border-primary { border-color: #0f4c81 !important; }
-a { color: #0f4c81; }
-a:hover { color: #0b3860; }
+.btn-primary { background-color: #063321 !important; border-color: #063321 !important; color: #ffffff !important; }
+.btn-primary:hover, .btn-primary:focus-visible, .btn-primary:active { background-color: #031f14 !important; border-color: #031f14 !important; color: #ffffff !important; }
+.btn-check:checked + .btn-primary { background-color: #031f14 !important; border-color: #031f14 !important; }
+.btn-outline-primary { color: #063321 !important; border-color: #063321 !important; }
+.btn-outline-primary:hover, .btn-outline-primary:focus-visible { background-color: #063321 !important; border-color: #063321 !important; color: #ffffff !important; }
+.text-primary { color: #063321 !important; }
+.bg-primary { background-color: #063321 !important; }
+.border-primary { border-color: #063321 !important; }
+a { color: #063321; }
+a:hover { color: #031f14; }
 
 /* ── Brand logo mark ──────────────────────────────────────────── */
 .mane-brand-logo {
-    width: 28px;
-    height: 28px;
-    background: linear-gradient(135deg, #0f4c81, #1565c0);
-    color: #ffffff;
-    border-radius: 8px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.85rem;
-    box-shadow: 0 2px 6px rgba(15, 76, 129, 0.35);
+    width: 34px;
+    height: 34px;
+    background: #ffffff;
+    border: 1px solid rgba(6, 51, 33, 0.14);
+    border-radius: 50%;
+    object-fit: contain;
+    padding: 2px;
+    display: inline-block;
     flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(3, 31, 20, 0.10);
 }
 
+.mane-login-logo {
+    width: 84px;
+    height: 84px;
+    background: #ffffff;
+    border: 1px solid rgba(6, 51, 33, 0.14);
+    border-radius: 50%;
+    object-fit: contain;
+    padding: 5px;
+    display: inline-block;
+    box-shadow: 0 10px 24px rgba(3, 31, 20, 0.12);
+}
+
+.mane-public-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: #063321;
+    font-weight: 700;
+    text-decoration: none;
+}
+.mane-public-brand:hover { color: #031f14; }
+
 /* ── Admin panel utilities ────────────────────────────────────── */
-.bg-primary-soft  { background-color: #e7f1ff !important; }
+.bg-primary-soft  { background-color: #e8f0ec !important; }
 .bg-info-soft     { background-color: #e0f7fa !important; }
 .bg-purple-soft   { background-color: #f3e8ff !important; }
 .bg-success-soft  { background-color: #d1fae5 !important; }
@@ -51,7 +81,7 @@ a:hover { color: #0b3860; }
     align-items: center;
     justify-content: center;
     font-size: 1.25rem;
-    color: #0f4c81;
+    color: #063321;
 }
 .stat-icon-wrapper.bg-info-soft     { color: #0891b2; }
 .stat-icon-wrapper.bg-purple-soft   { color: #7c3aed; }
@@ -59,9 +89,9 @@ a:hover { color: #0b3860; }
 
 .admin-card {
     background: #ffffff;
-    border: 1px solid #dee2e6;
+    border: 1px solid #d4e2da;
     border-radius: 10px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 1px 3px rgba(3, 31, 20, 0.05);
 }
 
 .admin-nav-pills .nav-link {
@@ -74,28 +104,28 @@ a:hover { color: #0b3860; }
     transition: all 0.15s ease;
 }
 .admin-nav-pills .nav-link:hover {
-    background-color: #f8f9fa;
-    color: #0f4c81;
+    background-color: #e8f0ec;
+    color: #063321;
 }
 .admin-nav-pills .nav-link.active {
-    background-color: #0f4c81;
+    background-color: #063321;
     color: #ffffff;
-    border-color: #0f4c81;
+    border-color: #063321;
 }
 
 .table-nexus th {
     font-size: 0.775rem;
     font-weight: 700;
     text-transform: uppercase;
-    color: #6c757d;
+    color: #315c46;
     letter-spacing: 0.05em;
     border-bottom-width: 2px;
 }
 
 .badge-nexus-format {
     display: inline-block;
-    background-color: #e7f1ff;
-    color: #0f4c81;
+    background-color: #e8f0ec;
+    color: #063321;
     font-size: 0.7rem;
     font-weight: 700;
     padding: 0.2rem 0.5rem;
