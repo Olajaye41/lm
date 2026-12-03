@@ -1,0 +1,19 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Allow ACME / SSL verification under .well-known
+    RewriteRule ^\.well-known/ - [L]
+
+    # Block direct access to hidden files and directories (.env, .git, .github, etc.)
+    RewriteRule (^|/)\. - [F,L]
+
+    # Block direct access to application internals and non-public files
+    RewriteRule ^(src|views|cli|docker|docs|tests|storage|vendor)(/|$) - [F,L]
+    RewriteRule ^(composer\.(json|lock)|Dockerfile|docker-compose\.yml|Makefile|README\.md)$ - [F,L]
+
+    # Forward root and all non-public requests to public/
+    RewriteRule ^$ public/index.php [L,QSA]
+    RewriteRule ^(?!public/)(.*)$ public/$1 [L,QSA]
+</IfModule>
