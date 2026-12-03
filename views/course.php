@@ -1,4 +1,5 @@
 <?php
+$hasCourseDrawer = true;
 require __DIR__ . '/layout/header.php';
 
 function getModLabel(string $modname): string {

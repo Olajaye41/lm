@@ -33,9 +33,31 @@ $isAdmin = \App\Auth::isAdmin($currentUser ?? null);
     <!-- 1. PRIMARY TOP NAVBAR -->
     <header class="navbar-boost">
         <div class="navbar-boost-left">
-            <button class="drawer-toggle-btn" id="drawer-toggle" aria-label="Toggle course index drawer" title="Toggle course index">
-                <i class="fa-solid fa-bars"></i>
-            </button>
+            <?php if (!empty($hasCourseDrawer)): ?>
+                <button class="drawer-toggle-btn" id="drawer-toggle" aria-label="Toggle course index drawer" title="Toggle course index">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            <?php else: ?>
+                <div class="dropdown d-md-none">
+                    <button class="drawer-toggle-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Open navigation menu" title="Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown-item <?= $currentUri === '/' ? 'active' : '' ?>" href="/">
+                                <i class="fa-solid fa-book-open me-2"></i> My Courses
+                            </a>
+                        </li>
+                        <?php if ($isAdmin): ?>
+                            <li>
+                                <a class="dropdown-item <?= $currentUri === '/admin' ? 'active' : '' ?>" href="/admin">
+                                    <i class="fa-solid fa-sliders me-2"></i> Admin
+                                </a>
+                            </li>
+                        <?php endif; ?>
+                    </ul>
+                </div>
+            <?php endif; ?>
             <a href="/" class="site-name-brand">
                 <img src="/assets/unstoppable-mane-logo.png" alt="Unstoppable Mane" class="mane-brand-logo">
                 <span>Mane LMS</span>
