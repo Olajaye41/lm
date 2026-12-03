@@ -9,6 +9,10 @@ class AuthController extends BaseController
 {
     public function showLogin(): void
     {
+        if (!headers_sent()) {
+            header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+            header('Pragma: no-cache');
+        }
         $currentUser = Auth::user();
         require __DIR__ . '/../../views/login.php';
     }

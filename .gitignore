@@ -2,5 +2,6 @@
 storage/*.sqlite
 storage/lti_keys.json
 storage/logs/*.log
+storage/sessions/
 vendor/
 .DS_Store

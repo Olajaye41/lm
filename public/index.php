@@ -46,11 +46,11 @@ use App\Controllers\ApiController;
 use App\Controllers\AdminController;
 use App\Controllers\AuthController;
 
-// Initialize Production Environment, Session, Logger & Exception Handling
+// Initialize Production Environment, Logger, Exception Handling & Session
 Config::load();
-Auth::init();
 Logger::init();
 ErrorHandler::register();
+Auth::init();
 
 // Apply HTTP Security Hardening Headers
 SecurityHeadersMiddleware::apply();

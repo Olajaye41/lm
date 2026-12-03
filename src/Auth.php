@@ -9,17 +9,41 @@ class Auth
     public static function init(): void
     {
         if (session_status() === PHP_SESSION_NONE) {
+            self::configureSessionSavePath();
             // Secure session cookie settings
-            ini_set('session.cookie_httponly', 1);
+            ini_set('session.cookie_httponly', '1');
             ini_set('session.cookie_samesite', 'Lax');
             if (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') {
-                ini_set('session.cookie_secure', 1);
+                ini_set('session.cookie_secure', '1');
             }
             session_start();
         }
 
         if (empty($_SESSION['csrf_token'])) {
             $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+        }
+    }
+
+    /**
+     * Store file-based PHP sessions under app storage when writable so shared
+     * hosting environments with restrictive or unshared default save paths
+     * persist sessions and CSRF tokens reliably across requests.
+     */
+    private static function configureSessionSavePath(): void
+    {
+        if (ini_get('session.save_handler') !== 'files') {
+            return;
+        }
+
+        $storagePath = rtrim((string) Config::get('STORAGE_PATH', __DIR__ . '/../storage'), '/\\');
+        $sessionPath = $storagePath . DIRECTORY_SEPARATOR . 'sessions';
+
+        if (!is_dir($sessionPath)) {
+            @mkdir($sessionPath, 0770, true);
+        }
+
+        if (is_dir($sessionPath) && is_writable($sessionPath)) {
+            session_save_path($sessionPath);
         }
     }
 
